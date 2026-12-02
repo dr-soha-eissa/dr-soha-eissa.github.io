@@ -22,6 +22,7 @@ a{color:inherit;text-decoration:none}
 .btn{display:inline-flex;align-items:center;gap:8px;padding:13px 26px;border-radius:999px;font-weight:700;font-size:1rem;transition:.2s}
 .btn-gold{background:linear-gradient(180deg,var(--gold2),var(--gold));color:var(--navy);box-shadow:0 6px 18px rgba(212,168,75,.35)}
 .btn-gold:hover{transform:translateY(-2px)}
+.btn-ghost{border:1.5px solid var(--navy);color:var(--navy);background:transparent;cursor:pointer;font:inherit}
 .btn-line{border:1.5px solid var(--gold);color:var(--gold2)}
 .btn-line:hover{background:rgba(212,168,75,.12)}
 
@@ -109,6 +110,24 @@ section{padding:80px 0}
 .book.featured h3{color:var(--gold2)}.book.featured ul{color:#dbedeb}
 @media(max-width:820px){.book-grid{grid-template-columns:1fr}}
 
+
+/* reviews */
+.reviews{background:var(--cream)}
+.rv-sum{text-align:center;margin:-20px 0 28px;color:var(--navy);font-weight:700}
+.rv-sum .st{color:var(--gold);font-size:1.3rem;letter-spacing:2px}
+.rv-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.rv{background:#fff;border:1px solid #eee3c8;border-radius:18px;padding:22px;display:flex;flex-direction:column;gap:10px;box-shadow:0 8px 24px rgba(11,61,62,.05)}
+.rv .st{color:var(--gold);font-size:1.15rem;letter-spacing:2px}
+.rv .st i{color:#e6dcc4;font-style:normal}
+.rv p{color:#33405f;line-height:1.9;white-space:pre-line}
+.rv .who{margin-top:auto;color:var(--muted);font-size:.9rem;border-top:1px dashed #eee3c8;padding-top:10px}
+.rv .who b{color:var(--navy)}
+.rv-more{display:none}
+.rv-empty{max-width:620px;margin:0 auto;text-align:center;background:#fff;border:1px dashed var(--gold);border-radius:20px;padding:30px;color:#46526f}
+.rv-cta{text-align:center;margin-top:28px}
+@media(max-width:980px){.rv-grid{grid-template-columns:1fr 1fr}}
+@media(max-width:620px){.rv-grid{grid-template-columns:1fr}}
+
 /* faq */
 .faq{background:#fff}
 details{max-width:780px;margin:0 auto 12px;background:var(--cream);border:1px solid #eee3c8;border-radius:14px;padding:16px 20px}
@@ -169,7 +188,7 @@ html[dir=ltr] .wa{left:auto;right:18px}
   <div class="wrap nav">
     <a href="#top" class="brand"><img src="soha-logo.png?v=5" alt="شعار العيادة"><span><em style="font-style:normal" data-en="Dr. Soha Atef Eissa">د. سها عاطف عيسى</em><small data-en="Psychiatry &amp;amp; Addiction Treatment">الطب النفسي وعلاج الإدمان</small></span></a>
     <nav class="links">
-      <a href="#about" data-en="About">عن الدكتورة</a><a href="#experience" data-en="Career">الخبرات</a><a href="#services" data-en="Services">التخصصات</a><a href="#online" data-en="Online sessions">الجلسات أونلاين</a><a href="#faq" data-en="FAQ">أسئلة شائعة</a><a href="#contact" data-en="Contact">التواصل</a>
+      <a href="#about" data-en="About">عن الدكتورة</a><a href="#experience" data-en="Career">الخبرات</a><a href="#services" data-en="Services">التخصصات</a><a href="#online" data-en="Online sessions">الجلسات أونلاين</a><a href="#reviews" data-en="Reviews">آراء العملاء</a><a href="#faq" data-en="FAQ">أسئلة شائعة</a><a href="#contact" data-en="Contact">التواصل</a>
     </nav>
     <div class="navr"><button type="button" class="lang" id="langBtn" aria-label="Switch language">EN</button><a href="#book" class="btn btn-gold" data-en="Book now">احجز موعد</a></div>
   </div>
@@ -309,6 +328,16 @@ html[dir=ltr] .wa{left:auto;right:18px}
   </div>
 </section>
 
+<section class="reviews" id="reviews">
+  <div class="wrap">
+    <div class="head"><span class="kicker" data-en="Client reviews">آراء العملاء</span><h2 data-en="What our clients say">قالوا عن تجربتهم</h2><p data-en="Real reviews from clients, published only with their consent and without any personal details.">تقييمات حقيقية من عملاء الدكتورة، بننشرها بموافقتهم ومن غير أي بيانات شخصية.</p></div>
+    <div class="rv-sum" id="rvSum" hidden></div>
+    <div class="rv-grid" id="rvList" hidden></div>
+    <div class="rv-empty" id="rvEmpty"><div style="font-size:2.2rem">⭐</div><p data-en="Had a session with the doctor? Your review helps others take their first step.">اتعاملت مع الدكتورة قبل كده؟ رأيك بيساعد غيرك ياخد أول خطوة.</p></div>
+    <div class="rv-cta"><button class="btn btn-ghost" id="rvMoreBtn" style="display:none" data-en="Show more reviews">اعرض آراء أكتر</button> <a href="https://docs.google.com/forms/d/e/1FAIpQLSd9g913hMSF3JWVqFK55daIA4ARGj_2sse4db1hQ33Wy4qvYQ/viewform" target="_blank" rel="noopener" class="btn btn-gold" data-en="⭐ Rate your experience">⭐ قيّم تجربتك</a></div>
+  </div>
+</section>
+
 <section class="faq" id="faq">
   <div class="wrap">
     <div class="head"><span class="kicker" data-en="FAQ">أسئلة شائعة</span><h2 data-en="Have a question?">عندك سؤال؟</h2></div>
@@ -363,5 +392,21 @@ html[dir=ltr] .wa{left:auto;right:18px}
   btn.addEventListener('click',()=>set(root.lang==='en'?'ar':'en'));
 }
 </script>
+<script>(function(){
+const URL_CSV='https://docs.google.com/spreadsheets/d/e/2PACX-1vS0gPRxatSSywFQhO_ekfxl7qSM_XVUoxqpasw7XB_YRKDi-jRAp2mHfQVcf6qu6bIIadyxk_cEty7q/pub?gid=2005577087&single=true&output=csv';
+const parse=t=>{const r=[];let row=[],f='',q=false;for(let i=0;i<t.length;i++){const c=t[i];if(q){if(c=='"'){if(t[i+1]=='"'){f+='"';i++}else q=false}else f+=c}else if(c=='"')q=true;else if(c==','){row.push(f);f=''}else if(c=='\n'){row.push(f);r.push(row);row=[];f=''}else if(c!='\r')f+=c}row.push(f);r.push(row);return r};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const stars=n=>'★'.repeat(n)+'<i>'+'★'.repeat(5-n)+'</i>';
+fetch(URL_CSV,{cache:'no-store'}).then(r=>r.ok?r.text():'').then(t=>{
+  const rows=parse(t);const h=rows.findIndex(r=>r[0]&&r[0].trim()=='stars');if(h<0)return;
+  const items=rows.slice(h+1).map(r=>({n:Math.max(1,Math.min(5,Math.round(parseFloat(r[0])||0))),t:(r[1]||'').trim(),nm:(r[2]||'').trim(),c:(r[3]||'').trim()})).filter(x=>x.t&&parseFloat(x.n));
+  if(!items.length)return;
+  const list=document.getElementById('rvList');
+  list.innerHTML=items.map((x,i)=>'<div class="rv'+(i>=6?' rv-more':'')+'"><div class="st">'+stars(x.n)+'</div><p>'+esc(x.t)+'</p>'+((x.nm||x.c)?'<div class="who"><b>'+esc(x.nm)+'</b>'+(x.nm&&x.c?' — ':'')+esc(x.c)+'</div>':'')+'</div>').join('');
+  list.hidden=false;document.getElementById('rvEmpty').style.display='none';
+  if(items.length>=3){const avg=items.reduce((a,x)=>a+x.n,0)/items.length;const sm=document.getElementById('rvSum');sm.innerHTML='<span class="st">'+stars(Math.round(avg))+'</span> '+avg.toFixed(1)+' / 5 · '+items.length+' <span data-rv="1"></span>';sm.querySelector('[data-rv]').textContent=document.documentElement.lang=='en'?'reviews':'تقييم';sm.hidden=false}
+  if(items.length>6){const b=document.getElementById('rvMoreBtn');b.style.display='';b.onclick=()=>{list.querySelectorAll('.rv-more').forEach(e=>e.style.display='flex');b.style.display='none'}}
+}).catch(()=>{});
+})();</script>
 </body>
 </html>
